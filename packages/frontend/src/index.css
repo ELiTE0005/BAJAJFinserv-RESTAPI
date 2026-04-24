@@ -1,0 +1,84 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:           #000000;
+  --surface:      #060c06;
+  --surface2:     #0b150b;
+  --surface3:     #0f1e0f;
+  --border:       rgba(0,255,65,0.18);
+  --border-hi:    rgba(0,255,65,0.55);
+  --green:        #00ff41;
+  --green-dim:    #00c832;
+  --green-dark:   #004d18;
+  --green-glow:   rgba(0,255,65,0.12);
+  --red:          #ff3b3b;
+  --red-glow:     rgba(255,59,59,0.15);
+  --yellow:       #ffe600;
+  --text:         #c8ffc8;
+  --muted:        #2e5c2e;
+  --muted2:       #4a894a;
+  --radius:       8px;
+}
+
+body {
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.6;
+  /* subtle scanline overlay */
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,255,65,0.012) 2px,
+    rgba(0,255,65,0.012) 4px
+  );
+}
+
+/* ── Keyframes ──────────────────────────────────────────── */
+
+@keyframes blink {
+  0%,100% { opacity: 1; }
+  50%      { opacity: 0; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes nodeReveal {
+  0%   { opacity: 0; transform: translateX(-6px); text-shadow: 0 0 12px var(--green); }
+  60%  { opacity: 1; text-shadow: 0 0 8px var(--green); }
+  100% { opacity: 1; transform: translateX(0); text-shadow: 0 0 2px rgba(0,255,65,0.3); }
+}
+
+@keyframes lineGrow {
+  from { transform: scaleY(0); transform-origin: top; }
+  to   { transform: scaleY(1); transform-origin: top; }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulseRed {
+  0%,100% { box-shadow: 0 0 0 0 rgba(255,59,59,0.0), inset 0 0 0 0 rgba(255,59,59,0); }
+  50%      { box-shadow: 0 0 12px 2px rgba(255,59,59,0.35), inset 0 0 18px rgba(255,59,59,0.06); }
+}
+
+@keyframes pulseGreen {
+  0%,100% { box-shadow: 0 0 0 0 rgba(0,255,65,0.0); }
+  50%      { box-shadow: 0 0 14px 3px rgba(0,255,65,0.2); }
+}
+
+@keyframes bgPan {
+  0%   { background-position: 0 0; }
+  100% { background-position: 0 100px; }
+}
+
+/* ── Scrollbar ──────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--green-dark); border-radius: 3px; }

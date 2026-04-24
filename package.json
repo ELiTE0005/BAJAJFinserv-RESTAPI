@@ -1,0 +1,14 @@
+{
+  "name": "bajaj-finserv-challenge",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:api": "npm run dev --workspace=packages/api",
+    "dev:frontend": "npm run dev --workspace=packages/frontend",
+    "build:frontend": "npm run build --workspace=packages/frontend",
+    "start:api": "npm run start --workspace=packages/api"
+  }
+}
