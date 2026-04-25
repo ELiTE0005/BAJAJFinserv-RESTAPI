@@ -144,7 +144,7 @@ Browser-friendly API info page.
 
 5. Add environment variable:
    ```
-   VITE_API_URL=https://your-api.onrender.com/bfhl
+   VITE_API_URL=https://bajajfinserv-restapi.onrender.com
    ```
 
 ---
